@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database pengguna
+*.db
+*.sqlite
+*.sqlite3
+
+# File rahasia
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Dataset lokal dan hasil unggahan
+sample_data/
+datasets/
+data/
+
+# Model hasil training lokal
+saved_models/
+
+# File sistem
+.DS_Store
+Thumbs.db
