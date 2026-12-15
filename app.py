@@ -3,8 +3,8 @@ import hashlib
 import math
 import random
 import secrets
-import sqlite3
-from contextlib import contextmanager
+
+from supabase import create_client
 from urllib.parse import quote
 
 
@@ -26,38 +26,27 @@ st.set_page_config(
 )
 
 
-DB_NAME = "users.db"
 PBKDF2_ITERATIONS = 310_000
 
 
 # =========================================================
-# 2. DATABASE DAN AUTENTIKASI
+# 2. DATABASE DAN AUTENTIKASI (SUPABASE)
 # =========================================================
 
 
-@contextmanager
-def db():
-    """Koneksi SQLite yang otomatis commit dan ditutup."""
-    conn = sqlite3.connect(DB_NAME)
-    try:
-        yield conn
-        conn.commit()
-    finally:
-        conn.close()
+@st.cache_resource
+def get_supabase_client():
+    """Membuat koneksi Supabase menggunakan Secrets di Streamlit."""
+    url = st.secrets.get("SUPABASE_URL", "")
+    secret_key = st.secrets.get("SUPABASE_SECRET_KEY", "")
 
-
-def create_table():
-    with db() as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                username TEXT UNIQUE NOT NULL,
-                salt TEXT NOT NULL,
-                password_hash TEXT NOT NULL
-            )
-            """
+    if not url or not secret_key:
+        raise RuntimeError(
+            "Konfigurasi Supabase belum lengkap. Periksa SUPABASE_URL "
+            "dan SUPABASE_SECRET_KEY pada Secrets."
         )
+
+    return create_client(url, secret_key)
 
 
 def hash_password(password, salt):
@@ -83,34 +72,44 @@ def register_user(username, password):
     password_hash = hash_password(password, salt)
 
     try:
-        with db() as conn:
-            conn.execute(
-                "INSERT INTO users (username, salt, password_hash) VALUES (?, ?, ?)",
-                (username, salt, password_hash),
-            )
+        get_supabase_client().table("dashboard_users").insert(
+            {
+                "username": username,
+                "salt": salt,
+                "password_hash": password_hash,
+            }
+        ).execute()
         return True, "Akun berhasil dibuat! Silakan masuk."
-    except sqlite3.IntegrityError:
-        return False, "Username sudah digunakan."
+    except Exception as exc:
+        error_code = getattr(exc, "code", None)
+        error_text = str(exc)
+        if error_code == "23505" or "23505" in error_text or "duplicate key" in error_text.lower():
+            return False, "Username sudah digunakan."
+        return False, (
+            "Pendaftaran belum berhasil karena koneksi database bermasalah. "
+            "Periksa konfigurasi Supabase lalu coba lagi."
+        )
 
 
 def login_user(username, password):
     username = username.strip()
 
-    with db() as conn:
-        user = conn.execute(
-            "SELECT salt, password_hash FROM users WHERE username = ?",
-            (username,),
-        ).fetchone()
+    response = (
+        get_supabase_client()
+        .table("dashboard_users")
+        .select("salt, password_hash")
+        .eq("username", username)
+        .limit(1)
+        .execute()
+    )
+    users = response.data or []
 
-    if user is None:
+    if not users:
         return False
 
-    salt, stored_hash = user
-    entered_hash = hash_password(password, salt)
-    return secrets.compare_digest(entered_hash, stored_hash)
-
-
-create_table()
+    user = users[0]
+    entered_hash = hash_password(password, user["salt"])
+    return secrets.compare_digest(entered_hash, user["password_hash"])
 
 
 # =========================================================
@@ -1483,18 +1482,27 @@ def landing_page():
                         if not username.strip() or not password:
                             st.error("Username dan password wajib diisi.")
 
-                        elif login_user(username, password):
-                            st.session_state.logged_in = True
-                            st.session_state.username = username.strip()
-                            st.session_state.active_page = "Overview"
-                            st.session_state.show_welcome = True  # [BARU] 1/3
-                            st.rerun()
-
                         else:
-                            st.error(
-                                "Username atau password salah. "
-                                "Periksa kembali data akunmu."
-                            )
+                            try:
+                                authenticated = login_user(username, password)
+                            except Exception:
+                                st.error(
+                                    "Login belum dapat diproses karena koneksi database bermasalah. "
+                                    "Periksa konfigurasi Supabase lalu coba lagi."
+                                )
+                                authenticated = None
+
+                            if authenticated is True:
+                                st.session_state.logged_in = True
+                                st.session_state.username = username.strip()
+                                st.session_state.active_page = "Overview"
+                                st.session_state.show_welcome = True  # [BARU] 1/3
+                                st.rerun()
+                            elif authenticated is False:
+                                st.error(
+                                    "Username atau password salah. "
+                                    "Periksa kembali data akunmu."
+                                )
 
                     render_html("""
                         <div class="auth-note">
