@@ -1656,9 +1656,12 @@ from modules import (
     module_3,
     module_4,
     module_5,
+    module_6,
+    module_7,
+    module_8,
 )
 
-from modules.common import PAGE_NAMES, nav_label, ic
+from modules.common import PAGE_NAMES, nav_label, ic, go_to
 
 init_state()
 
@@ -1674,6 +1677,9 @@ PAGE_RENDERERS = {
     PAGE_NAMES[3]: module_3.render,
     PAGE_NAMES[4]: module_4.render,
     PAGE_NAMES[5]: module_5.render,
+    PAGE_NAMES[6]: module_6.render,
+    PAGE_NAMES[7]: module_7.render,
+    PAGE_NAMES[8]: module_8.render,
 }
 
 
@@ -1707,6 +1713,193 @@ def do_logout():
     st.session_state.show_welcome = False
 
 
+
+# ---------------------------------------------------------
+# SIDEBAR IKON-SAJA: set ikon + CSS
+# ---------------------------------------------------------
+# Urutan HARUS sama dengan PAGE_NAMES (Overview, Modul 1 ... Modul 8)
+from urllib.parse import quote as _urlquote
+
+SB_ICONS = [
+    # 0 Overview : dashboard grid
+    '<rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/>'
+    '<rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/>',
+    # 1 Dataset & EDA : database + kaca pembesar
+    '<ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v6c0 1.7 3.1 3 7 3"/><path d="M3 11v6c0 1.7 3.1 3 7 3"/>'
+    '<path d="M17 5v6"/><circle cx="17" cy="17" r="3.5"/><path d="M19.6 19.6L22 22"/>',
+    # 2 Data Understanding : dokumen + kaca pembesar
+    '<path d="M11 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v2"/><path d="M14 3v5h5"/><path d="M8 12h4M8 16h1.5"/>'
+    '<circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/>',
+    # 3 Preprocessing : corong filter + percikan
+    '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',
+    # 4 EDA : grafik batang
+    '<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx=".8"/><rect x="12" y="9" width="3" height="9" rx=".8"/>'
+    '<rect x="17" y="5" width="3" height="13" rx=".8"/>',
+    # 5 Feature Selection & Splitting : slider
+    '<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h9M19 18h1"/>'
+    '<circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="16" cy="18" r="2.2"/>',
+    # 6 Modeling : jaringan saraf
+    '<path d="M5 6l7 3-7 3 7 3-7 3"/><path d="M12 9l7 3-7 3"/>'
+    '<circle cx="5" cy="6" r="2" fill="#000"/><circle cx="5" cy="12" r="2" fill="#000"/><circle cx="5" cy="18" r="2" fill="#000"/>'
+    '<circle cx="12" cy="9" r="2" fill="#000"/><circle cx="12" cy="15" r="2" fill="#000"/><circle cx="19" cy="12" r="2" fill="#000"/>',
+    # 7 Evaluation : kurva ROC
+    '<path d="M3 3v18h18"/><path d="M7 18L20 5" stroke-dasharray="2 2.6"/><path d="M6.5 17c1.2-7 5-10.3 13.5-11"/>'
+    '<circle cx="11.6" cy="10.4" r="1.4" fill="#000"/>',
+    # 8 Prediction : bola kristal
+    '<circle cx="12" cy="10" r="7"/><path d="M7.5 20h9M8.7 16.6L7.5 20M15.3 16.6L16.5 20"/>'
+    '<path d="M12 6.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/>',
+]
+SB_ICON_LOGOUT = (
+    '<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/>'
+)
+
+
+def _mask_url(paths):
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" '
+        'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + paths + "</svg>"
+    )
+    return 'url("data:image/svg+xml,' + _urlquote(svg, safe="") + '")'
+
+
+# Logo aplikasi: heksagon + simpul data (mining / network)
+SB_ICON_LOGO = (
+    '<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/>'
+    '<path d="M12 12L3.8 7.25M12 12l8.2-4.75M12 12v9.5"/>'
+    '<circle cx="12" cy="12" r="2.3" fill="#000"/>'
+    '<circle cx="3.8" cy="7.25" r="1.2" fill="#000"/><circle cx="20.2" cy="7.25" r="1.2" fill="#000"/>'
+    '<circle cx="12" cy="21.5" r="1.2" fill="#000"/>'
+)
+
+
+def build_sidebar_icon_css():
+    rules = []
+    for i, p in enumerate(SB_ICONS):
+        m = _mask_url(p)
+        # sidebar (.st-key-sbnav_i) dan ikon header halaman (.hico-i) memakai ikon yang sama
+        rules.append(f".st-key-sbnav_{i}, .hico-{i}{{--m:{m};}}")
+    rules.append(f".st-key-sb_logout{{--m:{_mask_url(SB_ICON_LOGOUT)};}}")
+    rules.append(f".logo-mark{{--m:{_mask_url(SB_ICON_LOGO)};}}")
+    return "\n".join(rules) + "\n" + SIDEBAR_ICON_CSS
+
+
+SIDEBAR_ICON_CSS = """
+/* ========== SIDEBAR IKON-SAJA ========== */
+section[data-testid="stSidebar"]{
+  width:92px !important; min-width:92px !important; max-width:92px !important;
+  background:
+    radial-gradient(160px 260px at 50% 0%, rgba(212,175,55,.10), transparent 70%),
+    linear-gradient(180deg,#111114,#09090B) !important;
+  border-right:1px solid rgba(212,175,55,.16) !important;
+  box-shadow:6px 0 36px rgba(0,0,0,.5) !important;
+}
+section[data-testid="stSidebar"] > div{ width:92px !important; }
+[data-testid="stSidebarResizeHandle"]{ display:none !important; }
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{ padding:1.1rem 0 1rem !important; }
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] > [data-testid="stVerticalBlock"]{
+  align-items:center; gap:.4rem !important;
+}
+section[data-testid="stSidebar"] .dx-brand{
+  padding:2px 0 8px !important; margin:0 !important; border-bottom:0 !important;
+  justify-content:center; gap:0;
+}
+section[data-testid="stSidebar"] .dx-brand-icon{
+  width:48px; height:48px; border-radius:15px;
+  box-shadow:0 10px 22px rgba(212,175,55,.30), inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 4px rgba(212,175,55,.08);
+}
+.dx-nav-sep{ width:34px; height:1px; margin:2px 0;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.45),transparent); }
+
+/* tombol navigasi */
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"],
+section[data-testid="stSidebar"] .st-key-sb_logout{ width:100%; display:flex; justify-content:center; }
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button,
+section[data-testid="stSidebar"] .st-key-sb_logout button{
+  position:relative; width:50px; height:50px; min-height:50px; padding:0 !important;
+  border-radius:15px; border:1px solid transparent !important; background:transparent !important;
+  box-shadow:none !important; transition:background .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button *,
+section[data-testid="stSidebar"] .st-key-sb_logout button *{ display:none !important; }
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button::before,
+section[data-testid="stSidebar"] .st-key-sb_logout button::before{
+  content:""; position:absolute; inset:0; margin:auto; width:25px; height:25px;
+  background:#8F8B80;
+  -webkit-mask-image:var(--m); mask-image:var(--m);
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+  transition:background .2s, transform .2s;
+}
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button:hover{
+  background:rgba(212,175,55,.09) !important; border-color:rgba(212,175,55,.28) !important; transform:translateY(-2px);
+}
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button:hover::before{ background:#E8D5A3; transform:scale(1.08); }
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button:focus,
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button:focus-visible{ outline:none !important; }
+
+/* halaman aktif */
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] [data-testid="stBaseButton-primary"]{
+  background:linear-gradient(145deg,rgba(212,175,55,.30),rgba(212,175,55,.06)) !important;
+  border-color:rgba(212,175,55,.65) !important;
+  box-shadow:0 0 24px rgba(212,175,55,.28), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] [data-testid="stBaseButton-primary"]::before{
+  background:linear-gradient(145deg,#F6E7B2,#D4AF37);
+}
+section[data-testid="stSidebar"] [class*="st-key-sbnav_"] [data-testid="stBaseButton-primary"]::after{
+  content:""; position:absolute; left:-21px; top:50%; width:4px; height:26px; transform:translateY(-50%);
+  border-radius:0 4px 4px 0; background:linear-gradient(180deg,#F6E7B2,#D4AF37); box-shadow:0 0 12px rgba(212,175,55,.7);
+}
+
+/* profil + logout */
+.st-key-sb_profile{
+  width:64px; padding:10px 0 !important; gap:.55rem !important; border-radius:20px;
+  align-items:center; margin-top:auto;
+}
+.st-key-sb_profile .dx-user{ justify-content:center; }
+.st-key-sb_profile .dx-avatar{ width:40px; height:40px; font-size:16px; box-shadow:0 0 0 3px rgba(212,175,55,.15); }
+.st-key-sb_logout button{ width:40px !important; height:40px !important; min-height:40px !important; border-radius:12px !important; }
+.st-key-sb_logout button::before{ width:20px !important; height:20px !important; background:#C9C5B8; }
+.st-key-sb_logout button:hover{ background:rgba(248,113,113,.16) !important; border-color:rgba(248,113,113,.55) !important; }
+.st-key-sb_logout button:hover::before{ background:#F87171; }
+
+
+/* ========== LOGO & IKON HEADER MODUL ========== */
+.logo-mark{
+  display:block; width:30px; height:30px; background:#0B0B0D;
+  -webkit-mask-image:var(--m); mask-image:var(--m);
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+}
+.hico{
+  display:block; width:32px; height:32px;
+  background:linear-gradient(145deg,#F6E7B2,#D4AF37);
+  -webkit-mask-image:var(--m); mask-image:var(--m);
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+}
+.dx-head-ico{
+  width:68px !important; height:68px !important; border-radius:20px !important;
+  background:linear-gradient(145deg,rgba(212,175,55,.20),rgba(212,175,55,.04)) !important;
+  border:1px solid rgba(212,175,55,.45) !important;
+  box-shadow:0 0 26px rgba(212,175,55,.20), inset 0 1px 0 rgba(255,255,255,.10);
+}
+/* perbaikan tinggi svg.ic lama (tertimpa .ic milik login) */
+.dx-brand-icon svg.ic{ height:24px !important; }
+.dx-head-ico svg.ic{ height:28px !important; }
+.dx-kpi-top i svg.ic{ height:17px !important; }
+.mc-ico svg.ic, .dx-fi svg.ic, .dx-ph svg.ic{ height:22px !important; }
+
+@media (max-height:760px){
+  section[data-testid="stSidebar"] [class*="st-key-sbnav_"] button{ width:44px; height:44px; min-height:44px; }
+  section[data-testid="stSidebar"] [class*="st-key-sbnav_"] [data-testid="stBaseButton-primary"]::after{ left:-24px; }
+  section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] > [data-testid="stVerticalBlock"]{ gap:.3rem !important; }
+}
+"""
+
 # ---------------------------------------------------------
 # CSS DASHBOARD
 # ---------------------------------------------------------
@@ -1714,7 +1907,7 @@ def do_logout():
 def load_dashboard_css():
     """Tema Dark Gold dipasang hanya setelah login."""
     css_path = Path(__file__).parent / "assets" / "style.css"
-    css = css_path.read_text(encoding="utf-8")
+    css = css_path.read_text(encoding="utf-8") + "\n" + build_sidebar_icon_css()
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
@@ -1728,52 +1921,47 @@ def render_sidebar():
     if st.session_state.get("nav_page") not in PAGE_NAMES:
         st.session_state.nav_page = PAGE_NAMES[0]
 
-    # Data profil pengguna
+    import html as _html
     username = str(st.session_state.get("username") or "User")
-    initial = username[:1].upper()
-    safe_username = username
+    initial = _html.escape(username[:1].upper())
+    current = st.session_state.nav_page
 
     with st.sidebar:
 
+        # Logo (ikon saja)
         render_html(f"""
             <div class="dx-brand">
-                <div class="dx-brand-icon">{ic("cube", 24)}</div>
-                <div>
-                    <div class="dx-brand-name">DATA MINING</div>
-                    <div class="dx-brand-sub">END-TO-END DASHBOARD</div>
-                </div>
+                <div class="dx-brand-icon"><span class="logo-mark"></span></div>
             </div>
-            <div class="dx-menu-label">MENU UTAMA</div>
         """)
 
-        # Navigasi Overview dan Modul 1-5
-        st.radio(
-            "Navigasi",
-            PAGE_NAMES,
-            key="nav_page",
-            format_func=_safe_nav_label,
-            label_visibility="collapsed",
-        )
+        # Navigasi ikon: nama halaman hanya muncul sebagai tooltip saat hover
+        for i, name in enumerate(PAGE_NAMES):
+            tip = name if i == 0 else f"Modul {i} \u00b7 {name}"
+            st.button(
+                "\u200b",
+                key=f"sbnav_{i}",
+                help=tip,
+                type="primary" if name == current else "secondary",
+                on_click=go_to,
+                args=(name,),
+            )
+            if i == 0:
+                render_html('<div class="dx-nav-sep"></div>')
 
-        # Profil pengguna
+        # Profil + logout (ikon saja)
         with st.container(key="sb_profile"):
 
             render_html(f"""
-                <div class="dx-user">
+                <div class="dx-user" title="{_html.escape(username)}">
                     <div class="dx-avatar">{initial}</div>
-                    <div>
-                        <div class="dx-user-name">{safe_username}</div>
-                        <div class="dx-user-role">
-                            Personal analytics workspace
-                        </div>
-                    </div>
                 </div>
             """)
 
             st.button(
-                "↪  Logout",
-                key="btn_logout",
-                use_container_width=True,
+                "\u200b",
+                key="sb_logout",
+                help="Logout",
                 on_click=do_logout,
             )
 
@@ -1802,8 +1990,8 @@ def dashboard_page():
 
 import time
 
-WELCOME_NAME_DELAY = 1.0     # detik sebelum teks nama muncul (robot muncul duluan)
-WELCOME_TOTAL = 6.5          # detik total sebelum masuk dashboard
+WELCOME_NAME_DELAY = 2.0     # detik sebelum teks nama muncul (robot muncul duluan)
+WELCOME_TOTAL = 14.0         # detik total sebelum masuk dashboard
 
 
 # ---------- CSS layar welcome ----------
@@ -2279,8 +2467,8 @@ def robot_img():
 def welcome_page():
     """Layar sambutan: robot AI melambai + nama pengguna + langkah pemuatan."""
 
-    bar_dur = max(WELCOME_TOTAL - WELCOME_NAME_DELAY - 0.4, 1)
-    out_delay = max(WELCOME_TOTAL - 0.5, 1)
+    bar_dur = WELCOME_TOTAL - WELCOME_NAME_DELAY - 0.5
+    out_delay = WELCOME_TOTAL - 0.5
 
     css = (
         (WELCOME_CSS + WELCOME_ROBOT_CSS)

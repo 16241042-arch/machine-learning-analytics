@@ -16,6 +16,7 @@ def ui(content):
 # ---------------------------------------------------------
 # IKON (outline, 24x24, konsisten)
 # ---------------------------------------------------------
+
 _ICONS = {
     "home": '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
     "db": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
@@ -35,25 +36,39 @@ _ICONS = {
     "file": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
     "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
     "bolt": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-}
 
+    "calendar": (
+        '<rect x="3" y="4" width="18" height="18" rx="2"/>'
+        '<line x1="16" y1="2" x2="16" y2="6"/>'
+        '<line x1="8" y1="2" x2="8" y2="6"/>'
+        '<line x1="3" y1="10" x2="21" y2="10"/>'
+    ),
+
+    "alert-circle": (
+        '<circle cx="12" cy="12" r="9"/>'
+        '<line x1="12" y1="8" x2="12" y2="12"/>'
+        '<line x1="12" y1="16" x2="12.01" y2="16"/>'
+    ),
+
+}
 
 def ic(name, size=20):
     return (
         f'<svg class="ic" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
         f'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-        f'{_ICONS[name]}</svg>'
+        f'{_ICONS.get(name, _ICONS.get("alert-circle", ""))}</svg>'
     )
-
 
 # ---------------------------------------------------------
 # DATA MODUL & NAVIGASI
 # ---------------------------------------------------------
 
 
+
 MODULES = [
+    # MODULE 01
     ("Dataset & Exploratory Data Analysis", "db",
-     "Mengelola dataset, memahami struktur, dan mengeksplorasi data.",
+     "Mengelola dataset dan melakukan eksplorasi data awal.",
      [
          "Upload dan validasi dataset",
          "Struktur dan tipe data",
@@ -63,6 +78,18 @@ MODULES = [
          "Visualisasi eksplorasi data",
      ]),
 
+    # MODULE 02
+    ("Data Understanding & Overview", "eda",
+     "Memahami struktur, karakteristik, kualitas, dan kesiapan dataset.",
+     [
+         "Identifikasi tipe dan struktur variabel",
+         "Statistik deskriptif",
+         "Distribusi variabel numerik dan kategorikal",
+         "Pemeriksaan kualitas data",
+         "Rekomendasi awal pengolahan data",
+     ]),
+
+    # MODULE 03
     ("Data Preprocessing & Target Formation", "clean",
      "Membersihkan data dan membentuk variabel target.",
      [
@@ -74,6 +101,19 @@ MODULES = [
          "Pembentukan kelas target Rendah dan Tinggi",
      ]),
 
+     # MODULE 04
+    ("Exploratory Data Analysis (EDA)", "eda",
+     "Mengeksplorasi distribusi dan hubungan antarvariabel.",
+     [
+         "Histogram, bar chart, dan pie chart",
+         "Boxplot, violin plot, dan density plot",
+         "Scatter plot dan pairplot",
+         "Correlation heatmap",
+         "Analisis distribusi kelas target",
+         "Perbandingan fitur berdasarkan target",
+     ]),
+
+    # MODULE 05
     ("Feature Selection & Data Splitting", "cols",
      "Menentukan fitur dan membagi dataset untuk pemodelan.",
      [
@@ -83,43 +123,72 @@ MODULES = [
          "Pembagian data 80:20 sebagai default",
      ]),
 
-    ("Modeling & Evaluation", "sup",
-     "Melatih dan mengevaluasi model klasifikasi.",
+    # MODULE 06
+    ("Modeling & Hyperparameter Tuning", "sup",
+     "Membangun, melatih, dan mengoptimalkan algoritma Machine Learning.",
      [
-         "Decision Tree",
-         "Random Forest",
-         "Accuracy, Precision, Recall, F1-Score, ROC-AUC",
-         "Classification Report",
-         "Confusion Matrix dan ROC Curve",
-         "Visualisasi Decision Tree",
+         "Decision Tree, Random Forest, KNN, SVM",
+         "Logistic Regression dan Naive Bayes",
+         "Gradient Boosting dan AdaBoost",
+         "Konfigurasi algoritma",
+         "Grid Search dan Randomized Search",
+         "Cross-validation",
+         "Penanganan class imbalance",
+         "Pelatihan dan riwayat eksperimen",
+         "Visualisasi karakteristik model",
      ]),
 
-    ("Final Analysis & Prediction", "bolt",
-     "Menyajikan hasil akhir, prediksi, dan kesimpulan analisis.",
+    # MODULE 07
+    ("Model Evaluation & Comparison", "chart",
+     "Mengevaluasi dan membandingkan performa model klasifikasi.",
      [
-         "Feature Importance",
-         "Ranking indikator sosial ekonomi",
-         "Simulasi prediksi kedua model",
+         "Accuracy, Precision, Recall, F1-Score",
+         "Specificity dan ROC-AUC",
+         "Confusion Matrix dan Classification Report",
+         "ROC Curve dan Precision-Recall Curve",
+         "Perbandingan seluruh model",
+         "Analisis kesalahan prediksi",
+         "Pemilihan model terbaik",
+         "Ekspor hasil evaluasi",
+     ]),
+
+    # MODULE 08
+    ("Prediction & Insights", "bolt",
+     "Menggunakan model terbaik untuk prediksi dan menghasilkan insight.",
+     [
+         "Pemilihan model terbaik dari Modul 07",
+         "Prediksi data baru secara manual",
+         "Prediksi massal melalui upload dataset",
+         "Probabilitas setiap kelas",
+         "Feature Importance dan SHAP",
+         "Interpretasi prediksi individual",
+         "Distribusi hasil klasifikasi",
          "What-If Analysis",
-         "Kesimpulan dan rekomendasi otomatis",
-         "Ekspor dataset dan laporan evaluasi",
-         "Peta distribusi klasifikasi Indonesia",
+         "Insight dan rekomendasi otomatis",
+         "Ekspor hasil prediksi dan laporan akhir",
      ]),
 ]
-
 
 PAGE_NAMES = ["Overview"] + [m[0] for m in MODULES]
 PAGE_ICON = {"Overview": "home", **{m[0]: m[1] for m in MODULES}}
 
 
+
 def nav_label(name):
-    if name == "Overview":
-        return "◆  Overview"
+    icons = {
+        "Overview": "🏠",
+        "Dataset & Exploratory Data Analysis": "🗄️",
+        "Data Understanding & Overview": "📘",
+        "Data Preprocessing & Target Formation": "⚙️",
+        "Exploratory Data Analysis (EDA)": "📊",
+        "Feature Selection & Data Splitting": "🎯",
+        "Modeling & Hyperparameter Tuning": "🧠",
+        "Model Evaluation & Comparison": "📈",
+        "Prediction & Insights": "🔮",
+    }
 
-    if name not in PAGE_NAMES:
-        return str(name)
-
-    return f"{PAGE_NAMES.index(name):02d}  {name}"
+    icon = icons.get(name, "◆")
+    return f"{icon}  {name}"
 
 
 def go_to(page_name):
@@ -146,9 +215,15 @@ def page_header(code, title, desc, icon):
         sub = f"{df.shape[0]:,} baris · {df.shape[1]} kolom"
         dot = ' style="background:var(--ok);box-shadow:0 0 10px var(--ok)"'
 
+    # Ikon header = ikon yang sama dengan sidebar (diindeks dari PAGE_NAMES)
+    if title in PAGE_NAMES:
+        head_ico = f'<span class="hico hico-{PAGE_NAMES.index(title)}"></span>'
+    else:
+        head_ico = ic(icon, 28)
+
     ui(f"""
     <div class="dx-head">
-        <div class="dx-head-ico">{ic(icon, 28)}</div>
+        <div class="dx-head-ico">{head_ico}</div>
         <div class="dx-head-txt">
             <div class="dx-eyebrow">{esc(code)}</div>
             <div class="dx-title">{esc(title)}</div>

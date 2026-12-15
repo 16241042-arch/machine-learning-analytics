@@ -17,143 +17,246 @@ import html
 import streamlit as st
 
 
+
 _GUIDE_CONTENT = {
     "overview": {
-        "title": "Welcome to your analytics workspace!",
+        "title": "Selamat Datang di Dashboard Data Mining!",
         "message": (
-            "Saya akan menemani alur analisis dari pengelolaan dataset "
-            "hingga menghasilkan insight dan prediksi."
+            "Halo! Saya AI Guide, asisten virtual yang akan membantu Anda "
+            "memahami setiap tahapan analisis data mining. Dashboard ini "
+            "dirancang untuk mengolah dataset, menemukan pola, membangun "
+            "model machine learning, hingga menghasilkan prediksi dan insight."
         ),
         "steps": [
-            "Mulai dari Dataset Management untuk mengunggah dan memvalidasi data.",
-            "Pahami karakteristik data melalui Data Understanding dan EDA.",
-            "Lakukan preprocessing sebelum membagi data dan memilih fitur.",
-            "Bangun serta evaluasi model, lalu gunakan model untuk prediksi.",
+            "Modul 1 — Dataset & Exploratory Data Analysis: mengimpor dan memeriksa kualitas dataset.",
+            "Modul 2 — Data Understanding & Overview: memahami karakteristik dan statistik data.",
+            "Modul 3 — Data Preprocessing & Target Formation: membersihkan dan menyiapkan data.",
+            "Modul 4 — Exploratory Data Analysis: menemukan pola melalui visualisasi.",
+            "Modul 5 — Feature Selection & Data Splitting: menentukan fitur dan membagi data.",
+            "Modul 6 — Modeling & Hyperparameter Tuning: membangun dan mengoptimalkan model.",
+            "Modul 7 — Model Evaluation & Comparison: mengevaluasi dan membandingkan model.",
+            "Modul 8 — Prediction & Insights: melakukan prediksi dan menghasilkan insight.",
         ],
     },
+
     "module_1": {
-        "title": "Let's prepare your dataset!",
+        "title": "Mari Mulai dengan Dataset Anda!",
         "message": (
-            "Di tahap ini, unggah dataset dan pastikan struktur serta kualitas "
-            "datanya sudah sesuai sebelum analisis dilanjutkan."
+            "Modul ini merupakan tahap awal dalam proses data mining. "
+            "Dataset yang akan dianalisis dimasukkan ke dalam sistem untuk "
+            "diperiksa struktur, kelengkapan, dan kualitasnya. Pemeriksaan "
+            "awal penting agar permasalahan data dapat diketahui sebelum "
+            "memasuki tahap analisis berikutnya."
         ),
         "steps": [
-            "Unggah file CSV, XLSX, atau XLS.",
-            "Periksa preview, jumlah baris, kolom, dan tipe data.",
-            "Tinjau missing values, duplikasi, dan masalah kualitas data.",
-            "Tentukan target dan jenis permasalahan jika diperlukan.",
-            "Simpan atau unduh dataset sesuai kebutuhan.",
+            "Unggah dataset dalam format CSV, XLSX, atau XLS.",
+            "Periksa jumlah baris, jumlah kolom, nama variabel, dan tipe data.",
+            "Tinjau missing values untuk mengetahui data yang belum terisi.",
+            "Periksa data duplikat dan ketidaksesuaian nilai.",
+            "Amati distribusi kabupaten/kota berdasarkan provinsi jika tersedia.",
+            "Lihat distribusi awal variabel melalui visualisasi.",
+            "Hasil tahap ini adalah dataset awal yang sudah diketahui karakteristik dan kualitasnya.",
         ],
     },
+
     "module_2": {
-        "title": "Understand your data!",
+        "title": "Mari Memahami Karakteristik Data!",
         "message": (
-            "Kenali isi dataset sebelum melakukan transformasi atau pemodelan. "
-            "Perhatikan ringkasan statistik dan distribusi setiap variabel."
+            "Modul ini berfokus pada pemahaman dataset secara lebih mendalam. "
+            "Anda dapat mempelajari ringkasan data, statistik deskriptif, "
+            "distribusi variabel, serta hubungan antarvariabel. Tahap ini "
+            "membantu mengidentifikasi karakteristik dan informasi penting "
+            "sebelum menentukan variabel target untuk supervised learning."
         ),
         "steps": [
-            "Periksa ringkasan dataset dan tipe variabel.",
-            "Bandingkan statistik variabel numerik dan kategorikal.",
-            "Tinjau missing values, duplikasi, dan nilai unik.",
-            "Periksa distribusi target, korelasi, dan kemungkinan outlier.",
-            "Gunakan insight berbasis data untuk menentukan langkah berikutnya.",
+            "Pelajari ringkasan dataset, jumlah observasi, dan tipe variabel.",
+            "Gunakan statistik deskriptif untuk melihat mean, median, standar deviasi, dan nilai minimum-maksimum.",
+            "Amati distribusi variabel numerik dan kategorikal.",
+            "Periksa hubungan antarvariabel untuk menemukan pola atau keterkaitan.",
+            "Identifikasi variabel yang berpotensi digunakan sebagai target.",
+            "Jika diperlukan, bentuk kelas target berdasarkan variabel numerik dan ambang batas yang ditentukan.",
+            "Hasil tahap ini adalah pemahaman yang lebih baik terhadap data dan penetapan target analisis.",
         ],
     },
+
     "module_3": {
-        "title": "Let's clean and prepare the data!",
+        "title": "Saatnya Membersihkan dan Menyiapkan Data!",
         "message": (
-            "Lakukan preprocessing secara terkontrol. Periksa dampak setiap "
-            "transformasi dan hindari data leakage."
+            "Data mentah sering memiliki masalah seperti nilai kosong, "
+            "format tidak konsisten, tipe data yang tidak sesuai, atau "
+            "nilai ekstrem. Modul ini membantu menyiapkan data agar lebih "
+            "terstruktur dan dapat digunakan oleh algoritma machine learning. "
+            "Setiap perubahan perlu diperiksa agar tidak menghilangkan "
+            "informasi penting."
         ),
         "steps": [
-            "Tentukan penanganan missing values dan data duplikat.",
-            "Perbaiki tipe data serta konsistensi kategori.",
-            "Pilih encoding untuk variabel kategorikal.",
-            "Tinjau penanganan outlier dan scaling jika diperlukan.",
-            "Bandingkan kondisi sebelum dan sesudah preprocessing.",
+            "Periksa kembali tipe data setiap variabel.",
+            "Konversikan format angka atau persentase jika diperlukan.",
+            "Tentukan metode penanganan missing values.",
+            "Periksa dan tangani data duplikat.",
+            "Gunakan boxplot untuk mengidentifikasi potensi outlier.",
+            "Tentukan pembentukan kelas target Rendah dan Tinggi berdasarkan aturan yang dipilih.",
+            "Bandingkan kondisi data sebelum dan sesudah preprocessing.",
+            "Hasil tahap ini adalah dataset kerja yang lebih siap untuk analisis lanjutan.",
         ],
     },
+
     "module_4": {
-        "title": "Explore patterns in your data!",
+        "title": "Temukan Pola Tersembunyi dalam Data!",
         "message": (
-            "Gunakan visualisasi untuk memahami distribusi, hubungan antarvariabel, "
-            "dan pola yang relevan terhadap target."
+            "Exploratory Data Analysis (EDA) merupakan proses eksplorasi "
+            "data menggunakan statistik dan visualisasi. Tujuannya adalah "
+            "menemukan pola, kecenderungan, distribusi, serta hubungan "
+            "antarvariabel yang mungkin tidak terlihat hanya dari tabel data."
         ),
         "steps": [
-            "Pilih variabel dan jenis visualisasi yang sesuai.",
-            "Gunakan histogram atau count plot untuk melihat distribusi.",
-            "Gunakan boxplot untuk memeriksa sebaran dan outlier.",
-            "Gunakan scatter plot, pair plot, atau heatmap untuk melihat hubungan.",
-            "Tuliskan interpretasi berdasarkan pola yang benar-benar terlihat.",
+            "Pilih variabel yang ingin dianalisis.",
+            "Gunakan histogram untuk memahami distribusi variabel numerik.",
+            "Gunakan count plot untuk melihat frekuensi kategori.",
+            "Gunakan boxplot untuk memahami sebaran dan mendeteksi nilai ekstrem.",
+            "Gunakan scatter plot untuk mengamati hubungan dua variabel numerik.",
+            "Gunakan heatmap korelasi untuk melihat hubungan antarvariabel numerik.",
+            "Interpretasikan hasil visualisasi berdasarkan pola yang benar-benar terlihat.",
+            "Hasil tahap ini adalah gambaran pola dan karakteristik data yang dapat mendukung proses pemodelan.",
         ],
     },
+
     "module_5": {
-        "title": "Prepare the training strategy!",
+        "title": "Persiapkan Data untuk Pelatihan Model!",
         "message": (
-            "Atur pembagian data dan seleksi fitur dengan benar agar evaluasi "
-            "model tetap adil dan terhindar dari data leakage."
+            "Sebelum model machine learning dilatih, kita perlu menentukan "
+            "variabel prediktor (X) dan variabel target (y). Dataset kemudian "
+            "dibagi menjadi data training dan testing. Pembagian ini penting "
+            "agar model dapat dilatih pada satu bagian data dan diuji pada "
+            "data yang belum digunakan selama pelatihan."
         ),
         "steps": [
-            "Tentukan target dan fitur prediktor.",
-            "Atur rasio train-test dan random state.",
-            "Gunakan stratifikasi jika sesuai dengan karakteristik target.",
-            "Pilih metode feature selection yang relevan.",
-            "Pastikan seleksi fitur dilakukan tanpa memanfaatkan data test.",
+            "Pilih variabel target (y) yang ingin diprediksi.",
+            "Tentukan variabel fitur (X) sebagai prediktor.",
+            "Pastikan target tidak ikut dimasukkan sebagai fitur.",
+            "Hindari data leakage, yaitu penggunaan informasi yang seharusnya tidak tersedia saat prediksi.",
+            "Atur rasio pembagian data training dan testing.",
+            "Gunakan rasio 80:20 sebagai pengaturan awal jika sesuai.",
+            "Periksa hasil pembagian data dan distribusi target.",
+            "Hasil tahap ini adalah data training dan testing yang siap digunakan untuk pemodelan.",
         ],
     },
+
     "module_6": {
-        "title": "Build and tune your models!",
+        "title": "Bangun dan Optimalkan Model Machine Learning!",
         "message": (
-            "Latih beberapa algoritma, bandingkan baseline, lalu lakukan "
-            "hyperparameter tuning sesuai kebutuhan."
+            "Modul ini merupakan tahap pembangunan model. Berbagai algoritma "
+            "machine learning dilatih menggunakan data training untuk "
+            "mempelajari pola hubungan antara fitur dan target. Setelah "
+            "pelatihan awal, parameter model dapat dioptimalkan melalui "
+            "hyperparameter tuning agar diperoleh konfigurasi yang lebih baik."
         ),
         "steps": [
-            "Pilih algoritma klasifikasi yang ingin diuji.",
-            "Tentukan parameter awal dan latih model baseline.",
-            "Bandingkan performa beberapa model.",
-            "Gunakan cross-validation dan tuning jika diperlukan.",
-            "Simpan model terbaik beserta pipeline preprocessing-nya.",
+            "Pilih algoritma yang akan diuji, seperti Decision Tree, Random Forest, KNN, SVM, atau Logistic Regression.",
+            "Pelajari algoritma tambahan seperti Naive Bayes, Gradient Boosting, dan AdaBoost jika tersedia.",
+            "Tentukan konfigurasi awal untuk setiap algoritma.",
+            "Latih model menggunakan data training.",
+            "Gunakan cross-validation untuk menilai kestabilan performa model.",
+            "Terapkan Grid Search atau Randomized Search untuk mencari kombinasi hyperparameter yang lebih optimal.",
+            "Perhatikan penanganan class imbalance jika distribusi kelas target tidak seimbang.",
+            "Bandingkan hasil eksperimen dan simpan model beserta preprocessing pipeline-nya.",
+            "Hasil tahap ini adalah model-model terlatih yang siap dievaluasi lebih lanjut.",
         ],
     },
+
     "module_7": {
-        "title": "Evaluate model performance!",
+        "title": "Evaluasi dan Bandingkan Kinerja Model!",
         "message": (
-            "Jangan hanya melihat satu metrik. Evaluasi model dengan metrik "
-            "yang sesuai dan periksa kemampuan generalisasinya."
+            "Model yang sudah dilatih belum tentu memiliki kemampuan prediksi "
+            "yang baik. Modul ini digunakan untuk mengukur kinerja model "
+            "menggunakan data testing dan berbagai metrik evaluasi. Hasil "
+            "evaluasi membantu mengetahui kelebihan, kelemahan, dan kemampuan "
+            "generalisasi setiap model sebelum menentukan model terbaik."
         ),
         "steps": [
-            "Tinjau accuracy, precision, recall, dan F1-score.",
-            "Periksa confusion matrix dan classification report.",
-            "Gunakan ROC-AUC jika sesuai dengan jenis target.",
-            "Bandingkan performa train dan test untuk mendeteksi overfitting.",
-            "Pilih model berdasarkan bukti evaluasi yang relevan.",
+            "Tinjau Accuracy untuk mengetahui proporsi prediksi yang benar.",
+            "Periksa Precision untuk mengukur ketepatan prediksi suatu kelas.",
+            "Periksa Recall untuk mengetahui kemampuan model menemukan data dari kelas tertentu.",
+            "Gunakan F1-score untuk melihat keseimbangan Precision dan Recall.",
+            "Analisis Confusion Matrix untuk mengetahui jenis kesalahan klasifikasi.",
+            "Pelajari Classification Report untuk melihat kinerja setiap kelas.",
+            "Gunakan ROC-AUC jika sesuai dengan jenis permasalahan dan keluaran model.",
+            "Bandingkan hasil evaluasi antaralgoritma.",
+            "Tentukan model terbaik berdasarkan metrik dan kebutuhan analisis, bukan hanya satu angka.",
+            "Hasil tahap ini adalah model terpilih yang dapat digunakan pada tahap prediksi.",
         ],
     },
+
     "module_8": {
-        "title": "Turn your model into useful predictions!",
+        "title": "Ubah Model Menjadi Prediksi dan Insight!",
         "message": (
-            "Gunakan model terpilih untuk prediksi data baru dan pahami faktor "
-            "yang berkontribusi terhadap hasil prediksi."
+            "Modul terakhir menggunakan model terpilih dari tahap evaluasi "
+            "untuk memprediksi data baru. Selain menghasilkan kelas prediksi, "
+            "modul ini membantu memahami distribusi hasil, probabilitas "
+            "prediksi, kontribusi fitur, serta kemungkinan perubahan hasil "
+            "ketika nilai suatu fitur diubah melalui analisis What-If."
         ),
         "steps": [
-            "Pilih model atau pipeline yang akan digunakan.",
-            "Masukkan satu data baru atau unggah data batch.",
-            "Periksa hasil prediksi dan probabilitas jika tersedia.",
-            "Tinjau feature importance atau penjelasan model.",
-            "Unduh hasil dan rangkum insight berdasarkan hasil aktual.",
+            "Pilih model terlatih atau model terbaik dari Modul 7.",
+            "Masukkan satu data baru secara manual atau unggah data dalam jumlah banyak.",
+            "Pastikan struktur fitur sesuai dengan kebutuhan model.",
+            "Lihat hasil prediksi kelas dan probabilitas jika tersedia.",
+            "Analisis distribusi kelas dari seluruh hasil prediksi.",
+            "Gunakan Feature Importance atau SHAP jika didukung model untuk memahami kontribusi fitur.",
+            "Lakukan simulasi What-If dengan mengubah nilai fitur dan mengamati perubahan prediksi.",
+            "Susun ringkasan hasil, kesimpulan, dan rekomendasi berdasarkan hasil analisis.",
+            "Unduh hasil prediksi atau laporan untuk dokumentasi.",
+            "Hasil tahap ini adalah prediksi dan insight yang dapat digunakan sebagai bahan pendukung pengambilan keputusan.",
         ],
     },
 }
 
 _PAGE_ALIASES = (
-    ("module_1", ("dataset management", "module 01", "modul 01", "module 1", "modul 1")),
-    ("module_2", ("data understanding", "module 02", "modul 02", "module 2", "modul 2")),
-    ("module_3", ("data preprocessing", "module 03", "modul 03", "module 3", "modul 3")),
-    ("module_4", ("exploratory data", "eda", "module 04", "modul 04", "module 4", "modul 4")),
-    ("module_5", ("data splitting", "feature selection", "module 05", "modul 05", "module 5", "modul 5")),
-    ("module_6", ("modeling", "hyperparameter", "module 06", "modul 06", "module 6", "modul 6")),
-    ("module_7", ("model evaluation", "evaluation", "module 07", "modul 07", "module 7", "modul 7")),
-    ("module_8", ("prediction", "insights", "module 08", "modul 08", "module 8", "modul 8")),
+    ("module_1", (
+        "dataset & exploratory data analysis",
+        "dataset management",
+        "module 01", "modul 01", "module 1", "modul 1"
+    )),
+    ("module_2", (
+        "data understanding & overview",
+        "data understanding",
+        "module 02", "modul 02", "module 2", "modul 2"
+    )),
+    ("module_3", (
+        "data preprocessing & target formation",
+        "data preprocessing",
+        "module 03", "modul 03", "module 3", "modul 3"
+    )),
+    ("module_4", (
+        "exploratory data analysis (eda)",
+        "exploratory data analysis",
+        "eda",
+        "module 04", "modul 04", "module 4", "modul 4"
+    )),
+    ("module_5", (
+        "feature selection & data splitting",
+        "feature selection",
+        "data splitting",
+        "module 05", "modul 05", "module 5", "modul 5"
+    )),
+    ("module_6", (
+        "modeling & hyperparameter tuning",
+        "modeling",
+        "hyperparameter",
+        "module 06", "modul 06", "module 6", "modul 6"
+    )),
+    ("module_7", (
+        "model evaluation & comparison",
+        "model evaluation",
+        "evaluation",
+        "module 07", "modul 07", "module 7", "modul 7"
+    )),
+    ("module_8", (
+        "prediction & insights",
+        "prediction",
+        "insights",
+        "module 08", "modul 08", "module 8", "modul 8"
+    )),
 )
 
 
